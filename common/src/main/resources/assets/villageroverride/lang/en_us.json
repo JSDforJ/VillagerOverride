@@ -1,0 +1,6 @@
+{
+  "villageroverride.title": "Villager Override",
+  "villageroverride.skin": "Villager skin",
+  "villageroverride.skin.biome": "Use villager biome",
+  "villageroverride.save_failed": "Could not save Villager Override settings."
+}

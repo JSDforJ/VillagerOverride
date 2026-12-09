@@ -1,17 +1,62 @@
-# Villager Override
-![banner](https://cdn.modrinth.com/data/cached_images/ec9a7a640f3f3550072d61f1b40e95214f6d807d.png)
+# Villager Override for Minecraft 26.3
 
-Allows you to override the biome skins of villagers. For example you can make every villager looks like a jungle villager. 
+Villager Override changes the biome skin displayed for villagers and zombie
+villagers in Minecraft Java Edition 26.3. It leaves professions, levels, trades,
+and saved villager data alone. It works in single-player and when connecting to
+multiplayer servers from a modded client.
 
-This mod is perfect if you want to share gameplay footage without revealing the location of your secret base!
+## Install
 
-### Supported Platforms
-Villager Override currently supports client-side for both fabric and neoforge. It has only been tested on 1.21.11, but it should work on anything after 1.21.6.
+1. Set up Minecraft Java Edition **26.3** with **Fabric Loader 0.20.1+** or
+   **NeoForge 26.3.0.119**. The game uses Java 25.
+2. Place the matching `VillagerOverride-fabric-1.2.0+26.3.jar` or
+   `VillagerOverride-neoforge-1.2.0+26.3.jar` in the client's `mods` folder.
+3. Open **Options → Villager Override**, choose a skin, and click **Done**.
+   **Use villager biome** restores each villager's original look.
 
-### Dependencies
-This mod _requires_ both [YACL](https://modrinth.com/mod/yacl) and [Architectury API](https://modrinth.com/mod/architectury-api) to work. 
+Fabric Loader or NeoForge is the only mod loader you need. The options screen is
+also available from NeoForge's Mods screen and from Mod Menu when installed on
+Fabric. The port reads the existing `config/villageroverride.json5` setting.
 
-[Mod Menu](https://modrinth.com/mod/modmenu) is also strongly recommended on fabric as it is what allows you to configure the mod. 
+## Build from source
 
-## Configuration
-The biome to override with can be configured by finding the config in your mod loaders mod list.
+Install a Java 25 JDK and point `JAVA_HOME` to it. Run the included Gradle
+wrapper from the repository root.
+
+Windows PowerShell
+
+```powershell
+.\gradlew.bat build
+```
+
+Linux or macOS
+
+```sh
+./gradlew build
+```
+
+The installable JARs are in `fabric/build/libs` and `neoforge/build/libs`.
+For a development client, run `gradlew :fabric:runClient` or
+`gradlew :neoforge:runClient` using the wrapper for your operating system.
+
+## Push to GitHub
+
+Create an empty repository in your GitHub account or organization. From this
+local checkout, replace `YOUR-ACCOUNT` with that account or organization and
+run the following commands. For a fork, use its existing repository URL.
+
+```sh
+git remote add origin https://github.com/YOUR-ACCOUNT/VillagerOverride.git
+git push -u origin minecraft-26.3
+```
+
+GitHub Actions builds both loader variants on pushes and pull requests. The
+workflow run publishes the JARs as the `VillagerOverride-26.3` artifact. For a
+GitHub release, tag the port commit and attach the two installable JARs. Keep
+the release's corresponding source available under the project's license.
+
+## Credits and license
+
+Original mod by JSDfJ. This port starts from the
+[Villager Override 1.1.0 release](https://github.com/JSDforJ/VillagerOverride/releases/tag/1.1.0-1.21.11).
+See [LICENSE](LICENSE) and [COPYING](COPYING) for the LGPL 3.0 terms.

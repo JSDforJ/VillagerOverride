@@ -3,45 +3,19 @@
   "id": "villageroverride",
   "version": "${version}",
   "name": "Villager Override",
-  "description": "Allows you to override the biome skins of villagers. For example make every villager looks like a jungle villager.",
-  "authors": [
-    "JSDfJ"
-  ],
-  "contact": {
-    "homepage": ""
-  },
-  "license": "All-Rights-Reserved",
+  "description": "Overrides the biome skin rendered for villagers and zombie villagers.",
+  "authors": ["JSDfJ"],
+  "license": "LGPL-3.0-only",
   "icon": "assets/villageroverride/icon.png",
   "environment": "client",
   "entrypoints": {
-    "main": [
-      "dk.jsdfj.villageroverride.fabric.VillageroverrideFabric"
-    ],
-    "client": [
-      "dk.jsdfj.villageroverride.fabric.client.VillageroverrideFabricClient"
-    ],
-    "modmenu": [ "dk.jsdfj.villageroverride.fabric.VillagerModMenuApiImpl" ]
+    "client": ["dk.jsdfj.villageroverride.fabric.client.VillageroverrideFabricClient"],
+    "modmenu": ["dk.jsdfj.villageroverride.fabric.VillagerModMenuApiImpl"]
   },
-  "custom": {
-    "modmenu": {
-      "links": {
-        "modmenu.modrinth": "https://modrinth.com/mod/villager-override",
-        "GitHub": "https://github.com/JSDforJ/VillagerOverride"
-      },
-      "update_checker": true
-    }
-  },
-  "mixins": [
-    "villageroverride.mixins.json"
-  ],
+  "mixins": ["villageroverride.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.18.4",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
-    "yet_another_config_lib_v3": ">=3.8.2+1.21.11",
-    "fabric-api": "*"
-  },
-  "suggests": {
-    "modmenu": "*"
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "=${minecraft_version}",
+    "java": ">=25"
   }
 }

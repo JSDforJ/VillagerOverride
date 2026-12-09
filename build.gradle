@@ -1,83 +1,41 @@
-plugins {
-    id 'dev.architectury.loom' version '1.14-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
-    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
-    id 'java'
-}
-
-architectury {
-    minecraft = project.minecraft_version
-}
-
-allprojects {
-    group = rootProject.maven_group
-    version = rootProject.mod_version
-    minecraft_version = rootProject.minecraft_version
-}
-
 subprojects {
-    apply plugin: 'dev.architectury.loom'
-    apply plugin: 'architectury-plugin'
-    apply plugin: 'maven-publish'
+    apply plugin: 'java'
 
-    remapJar {
-        archiveFileName.set("VillagerOverride-${rootProject.version}+${project.name}.jar")
-    }
-
-    remapSourcesJar {
-        archiveFileName.set("VillagerOverride-${rootProject.version}+${project.name}-sources.jar")
-    }
-
-    repositories {
-        // Add repositories to retrieve artifacts from in here.
-        // You should only use this when depending on other mods because
-        // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-        // See https://docs.gradle.org/current/userguide/declaring_repositories.html
-        // for more information about repositories.
-        maven {
-            name 'Xander Maven'
-            url 'https://maven.isxander.dev/releases'
-        }
-        maven {
-            name = "Terraformers"
-            url = "https://maven.terraformersmc.com/"
-        }
-    }
-
-    dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.officialMojangMappings()
-    }
+    group = 'dk.jsdfj'
+    version = rootProject.mod_version
 
     java {
-        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-        // if it is present.
-        // If you remove this line, sources will not be generated.
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
         withSourcesJar()
+    }
 
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+    base {
+        archivesName = "VillagerOverride-${project.name}"
+    }
+
+    sourceSets.main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
+        options.encoding = 'UTF-8'
+        options.release = 25
     }
 
-    // Configure Maven publishing.
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                artifactId = base.archivesName.get()
-                from components.java
-            }
+    processResources {
+        def metadata = [
+            version: project.version,
+            minecraft_version: rootProject.minecraft_version,
+            fabric_loader_version: rootProject.fabric_loader_version
+        ]
+        inputs.properties metadata
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand metadata
         }
+    }
 
-        // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-        repositories {
-            // Add repositories to publish to here.
-            // Notice: This block does NOT have the same function as the block in the top level.
-            // The repositories here will be used for publishing your artifact, not for
-            // retrieving dependencies.
-        }
+    tasks.withType(Jar).configureEach {
+        from rootProject.files('LICENSE', 'COPYING')
     }
 }

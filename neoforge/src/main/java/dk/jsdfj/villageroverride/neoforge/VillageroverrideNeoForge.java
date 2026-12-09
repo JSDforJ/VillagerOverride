@@ -1,21 +1,18 @@
 package dk.jsdfj.villageroverride.neoforge;
 
-import dk.jsdfj.villageroverride.Villageroverride;
-import dk.jsdfj.villageroverride.neoforge.platform.NeoforgePlatform;
-import net.neoforged.fml.ModLoadingContext;
+import dk.jsdfj.villageroverride.VillagerOverrideConfig;
+import dk.jsdfj.villageroverride.VillagerOverrideScreen;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-@Mod(Villageroverride.MOD_ID)
+@Mod(value = "villageroverride", dist = Dist.CLIENT)
 public final class VillageroverrideNeoForge {
-    public VillageroverrideNeoForge() {
-        // Run our common setup.
-        Villageroverride.init(new NeoforgePlatform());
-
-        ModLoadingContext.get().registerExtensionPoint(
-                IConfigScreenFactory.class,
-                () -> (client, parent) -> Villageroverride.getYACLConfig().build()
-                        .generateScreen(parent)
-        );
+    public VillageroverrideNeoForge(ModContainer container) {
+        VillagerOverrideConfig.load(FMLPaths.CONFIGDIR.get());
+        container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) ->
+                new VillagerOverrideScreen(parent));
     }
 }

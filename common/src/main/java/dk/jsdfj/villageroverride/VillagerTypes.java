@@ -1,13 +1,12 @@
 package dk.jsdfj.villageroverride;
 
-import dev.isxander.yacl3.api.NameableEnum;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.npc.villager.VillagerType;
-import org.apache.commons.lang3.StringUtils;
 
-public enum VillagerTypes implements NameableEnum {
+import java.util.Locale;
+
+public enum VillagerTypes {
     BIOME(null),
     DESERT(VillagerType.DESERT),
     JUNGLE(VillagerType.JUNGLE),
@@ -17,20 +16,21 @@ public enum VillagerTypes implements NameableEnum {
     SWAMP(VillagerType.SWAMP),
     TAIGA(VillagerType.TAIGA);
 
-    public final ResourceKey<VillagerType> type;
+    private final ResourceKey<VillagerType> key;
 
-    VillagerTypes(ResourceKey<VillagerType> type) {
-        this.type = type;
+    VillagerTypes(ResourceKey<VillagerType> key) {
+        this.key = key;
     }
 
-    @Override
-    public Component getDisplayName() {
-        if (this == BIOME) {
-            return Component.translatable("selectWorld.mapType.normal").withColor(TextColor.fromRgb(0xFF0000).getValue());
-        } else if (this == SNOW) {
-            return Component.translatable("block.minecraft.snow");
-        } else {
-            return Component.translatable("biome.minecraft." + name().toLowerCase());
-        }
+    public ResourceKey<VillagerType> key() {
+        return key;
+    }
+
+    public Component displayName() {
+        return switch (this) {
+            case BIOME -> Component.translatableWithFallback("villageroverride.skin.biome", "Use villager biome");
+            case SNOW -> Component.translatable("block.minecraft.snow");
+            default -> Component.translatable("biome.minecraft." + name().toLowerCase(Locale.ROOT));
+        };
     }
 }
