@@ -1,14 +1,11 @@
 pluginManagement {
     repositories {
-        maven { url "https://maven.fabricmc.net/" }
-        maven { url "https://maven.architectury.dev/" }
-        maven { url "https://files.minecraftforge.net/maven/" }
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.neoforged.net/releases' }
+        mavenCentral()
         gradlePluginPortal()
     }
 }
 
-rootProject.name = 'villageroverride'
-
-include 'common'
-include 'fabric'
-include 'neoforge'
+rootProject.name = 'VillagerOverride'
+include 'fabric', 'neoforge'
