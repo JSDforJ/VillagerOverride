@@ -12,27 +12,27 @@ authors = "JSDfJ"
 description = '''
 Allows you to override the biome skins of villagers. For example make every villager looks like a jungle villager.
 '''
-logoFile = "META-INF/assets/villageroverride/icon.png"
+iconFile = "META-INF/assets/villageroverride/icon.png"
 updateJSONURL = "https://raw.githubusercontent.com/JSDforJ/VillagerOverride/refs/heads/master/neoforge-update.json"
 
 [[dependencies.villageroverride]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21,)"
+versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.villageroverride]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,)"
+versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.villageroverride]]
 modId = "yet_another_config_lib_v3"
-mandatory = true
-versionRange = "[3.8.2+1.21.11,)"
+type = "required"
+versionRange = "[${yacl_version},)"
 ordering = "NONE"
 side = "CLIENT"
 
